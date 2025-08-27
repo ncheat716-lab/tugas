@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roti Bakar Enak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .star-rating {
+            color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .star-rating:hover,
+        .star-rating.active {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-orange-500 to-red-600 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl font-bold">Roti Bakar Enak</h1>
+            <p class="mt-2">Rasakan kenikmatan roti bakar terbaik kami</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Roti Bakar Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdxzLlABKOz6QjsPaOAsKPYDrKQ0U_T48BGE3q0a5AealCViN-hs-_gmM&s=10" alt="Roti Bakar Cokelat" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-semibold">Roti Bakar Cokelat</h3>
+                        <span class="text-orange-600 font-bold">Rp. 8.000</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Roti tawar panggang dengan olesan cokelat leleh yang lumer di mulut.</p>
+                    <button onclick="openRatingModal('roti-bakar-cokelat')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md text-sm transition duration-300">Beri Rating & Komentar</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8Z6Za6iZ_VJj1eLyJZ-SlpWrWqad8zFjF0vHpD2eTF2D7nU5UIQF8hkE&s=10" alt="Roti Bakar Stroberi" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-semibold">Roti Bakar Stroberi</h3>
+                        <span class="text-orange-600 font-bold">Rp. 8.000</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Roti tawar panggang dengan selai stroberi segar dan taburan keju parut.</p>
+                    <button onclick="openRatingModal('roti-bakar-stroberi')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md text-sm transition duration-300">Beri Rating & Komentar</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQPKOLB4MGzgfRu3A0l0rtzrHo2q6vIZmEIC5LwaSDQ43Chaxi_SVCGk7z0KOLO-XC9Ygt58Wa9mKsStp3caWSJqoHCUBKzoPY6Vzbt1oE" alt="Roti Bakar Keju" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+
+<h3 class="text-lg font-semibold">Roti Bakar Keju</h3>
+                        <span class="text-orange-600 font-bold">Rp. 10.000</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Roti tawar panggang dengan keju mozzarella yang meleleh sempurna.</p>
+                    <button onclick="openRatingModal('roti-bakar-keju')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md text-sm transition duration-300">Beri Rating & Komentar</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkjV6R-0c01IsQ4xHcqEwAXrj6lQGmbehA9w&s" alt="Roti Bakar Cokelat Keju" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-semibold">Roti Bakar Cokelat Keju</h3>
+                        <span class="text-orange-600 font-bold">Rp. 12.000</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Kombinasi sempurna antara cokelat lezat dan keju yang meleleh.</p>
+                    <button onclick="openRatingModal('roti-bakar-cokelat-keju')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md text-sm transition duration-300">Beri Rating & Komentar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comments Section -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold mb-6">Komentar Pengunjung</h2>
+            <div id="comments-container" class="space-y-4">
+                <!-- Komentar akan ditambahkan di sini secara dinamis -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Rating Modal -->
+    <div id="rating-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 modal-backdrop">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <h3 class="text-xl font-bold mb-4">Beri Rating & Komentar</h3>
+            <form id="comment-form">
+                <input type="hidden" id="product-id" value="">
+                
+                <!-- Star Rating -->
+                <div class="mb-4">
+                    <p class="mb-2 text-sm font-medium">Rating:</p>
+                    <div class="flex space-x-1" id="star-rating">
+                        <span class="star-rating text-2xl"><i class="fas fa-star"></i></span>
+                        <span class="star-rating text-2xl"><i class="fas fa-star"></i></span>
+                        <span class="star-rating text-2xl"><i class="fas fa-star"></i></span>
+                        <span class="star-rating text-2xl"><i class="fas fa-star"></i></span>
+                        <span class="star-rating text-2xl"><i class="fas fa-star"></i></span>
+                    </div>
+                    <input type="hidden" id="rating-value" value="0">
+                </div>
+
+                <!-- Comment Textarea -->
+                <div class="mb-4">
+                    <label for="comment-text" class="block mb-2 text-sm font-medium">Komentar:</label>
+                    <textarea id="comment-text" rows="4" class="w-full border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none" placeholder="Bagaimana pendapat Anda tentang produk ini?" required></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeRatingModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md transition duration-300 text-sm">Batal</button>
+
+<button type="submit" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition duration-300 text-sm">Kirim</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Variabel global untuk menyimpan data komentar
+        let comments = [];
+
+        // Nama produk untuk ditampilkan di komentar
+        const productNames = {
+            'roti-bakar-cokelat': 'Roti Bakar Cokelat',
+            'roti-bakar-stroberi': 'Roti Bakar Stroberi',
+            'roti-bakar-keju': 'Roti Bakar Keju',
+            'roti-bakar-cokelat-keju': 'Roti Bakar Cokelat Keju'
+        };
+
+        // Fungsi untuk membuka modal rating
+        function openRatingModal(productId) {
+            document.getElementById('product-id').value = productId;
+            document.getElementById('rating-modal').classList.remove('hidden');
+            
+            // Reset star rating
+            resetStarRating();
+        }
+
+        // Fungsi untuk menutup modal rating
+        function closeRatingModal() {
+            document.getElementById('rating-modal').classList.add('hidden');
+            document.getElementById('comment-text').value = '';
+            resetStarRating();
+        }
+
+        // Fungsi untuk mereset star rating
+        function resetStarRating() {
+            const stars = document.querySelectorAll('#star-rating .star-rating');
+            stars.forEach(star => star.classList.remove('active'));
+            document.getElementById('rating-value').value = '0';
+        }
+
+        // Event listener untuk star rating
+        document.addEventListener('DOMContentLoaded', () => {
+            const stars = document.querySelectorAll('#star-rating .star-rating');
+            stars.forEach((star, index) => {
+                star.addEventListener('click', () => {
+                    setRating(index + 1);
+                });
+                star.addEventListener('mouseenter', () => {
+                    highlightStars(index + 1);
+                });
+                star.addEventListener('mouseleave', () => {
+                    resetStarRating();
+                    const currentRating = parseInt(document.getElementById('rating-value').value);
+                    if (currentRating > 0) {
+                        setRating(currentRating);
+                    }
+                });
+            });
+
+            // Form submission handler
+            document.getElementById('comment-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitComment();
+            });
+        });
+
+        // Fungsi untuk mengatur rating
+        function setRating(rating) {
+            const stars = document.querySelectorAll('#star-rating .star-rating');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+            document.getElementById('rating-value').value = rating;
+        }
+
+        // Fungsi untuk menyorot bintang saat hover
+        function highlightStars(rating) {
+            const stars = document.querySelectorAll('#star-rating .star-rating');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Fungsi untuk mengirim komentar
+        function submitComment() {
+            const productId = document.getElementById('product-id').value;
+            const rating = document.getElementById('rating-value').value;
+            const commentText = document.getElementById('comment-text').value.trim();
+
+            if (!productId  !rating  !commentText) return;
+
+const newComment = {
+                id: Date.now(),
+                productId,
+                rating: parseInt(rating),
+                comment: commentText,
+                date: new Date().toLocaleDateString('id-ID', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                })
+            };
+
+            comments.unshift(newComment); // Menambahkan komentar baru di awal
+            displayComments();
+
+            closeRatingModal();
+        }
+
+        // Fungsi untuk menampilkan komentar
+        function displayComments() {
+            const container = document.getElementById('comments-container');
+            container.innerHTML = '';
+
+            if (comments.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">Belum ada komentar. Jadilah yang pertama memberikan ulasan!</p>';
+                return;
+            }
+
+            comments.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'border-b border-gray-200 pb-4 last:border-b-0 last:pb-0 pt-4 first:pt-0';
+                commentElement.innerHTML = 
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-orange-500"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <h4 class="font-medium text-sm">${productNames[comment.productId]}</h4>
+                                <div class="flex text-yellow-400 text-xs">
+                                    ${Array.from({length: 5}, (_, i) => 
+                                        <i class="${i < comment.rating ? 'fas' : 'far'} fa-star"></i>
+                                    ).join('')}
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm mb-1">${comment.comment}</p>
+                            <p class="text-xs text-gray-500">${comment.date}</p>
+                        </div>
+                    </div>
+                ;
+                container.appendChild(commentElement);
+            });
+        }
+    </script>
+</body>
+</html>
